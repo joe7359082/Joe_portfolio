@@ -3142,3 +3142,96 @@ a {
 #education .degree-card { transition:transform .25s ease,border-color .25s ease; }
 #education.is-active-section .degree-card { border-color:rgba(0,121,203,.5); transform:translateY(-2px); }
 @media (max-width:760px) { .skills-simple { grid-template-columns:1fr; } }
+
+
+/* Selected projects: larger previews, concise details, understated styling */
+.project-grid .project-shot {
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(148, 163, 184, .14);
+  border-radius: 9px;
+}
+.project-grid .project-body {
+  padding: 15px 16px 14px;
+}
+.project-grid .project-title {
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.3;
+}
+.project-grid .project-blurb {
+  margin-top: 6px;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.project-grid .project-stack-label { margin-top: 12px; }
+.project-grid .project-stack { gap: 6px; margin-top: 7px; }
+.project-grid .project-stack span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: .74rem;
+}
+.project-grid .project-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(148, 163, 184, .32);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .10);
+}
+.project-grid .project-card:hover .project-shot img { transform: scale(1.01); }
+.project-grid .project-title,
+.project-grid .project-arrow { transition: none; }
+.project-grid .project-card:hover .project-title { color: #fff; }
+.project-grid .project-card:hover .project-arrow { transform: none; }
+
+/* Selected projects: neutral, understated cards (no electric/glow styling) */
+.project-grid .e-card {
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 12px;
+  box-shadow: none;
+  translate: none;
+  transition: border-color .18s ease;
+}
+.project-grid .e-card:hover {
+  translate: none;
+  border-color: rgba(148, 163, 184, .34);
+}
+.project-grid .e-border,
+.project-grid .e-glow { display: none !important; }
+.project-grid .e-inner {
+  background: #10141b;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.project-grid .project-card { box-shadow: none; }
+.project-grid .project-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.project-grid .project-num,
+.project-grid .project-tag { color: #aeb8c5; }
+.project-grid .project-tag {
+  border-color: rgba(148, 163, 184, .2);
+  background: rgba(148, 163, 184, .06);
+  letter-spacing: .04em;
+}
+.project-grid .project-stack span:first-child {
+  border-color: rgba(148, 163, 184, .2);
+  background: rgba(148, 163, 184, .06);
+  color: rgba(255, 255, 255, .88);
+}
+.project-grid .project-card:hover .project-stack span {
+  border-color: rgba(255, 255, 255, .12);
+}
+.project-grid .project-arrow {
+  border-color: rgba(148, 163, 184, .2);
+  background: rgba(148, 163, 184, .06);
+}
+.project-grid .project-arrow svg { stroke: #aeb8c5; }
+.project-grid .project-card:hover .project-arrow {
+  background: rgba(148, 163, 184, .06);
+  border-color: rgba(148, 163, 184, .2);
+}
+.project-grid .project-card:hover .project-title { color: #fff; }
+.project-grid .project-shot img { transform: none; }
+.project-grid .project-card:hover .project-shot img { transform: none; }
