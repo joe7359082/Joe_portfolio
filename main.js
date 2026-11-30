@@ -85,6 +85,12 @@
     ticking = true;
     window.requestAnimationFrame(function () {
       onScroll();
+  var educationSection = document.getElementById("education");
+  if (educationSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { educationSection.classList.toggle("is-active-section", entry.isIntersecting); });
+    }, { threshold: 0.35 }).observe(educationSection);
+  }
       ticking = false;
     });
   }, { passive: true });
@@ -238,11 +244,6 @@
       }
     }
 
-    function openMail(name, email, message) {
-      var subject = "Portfolio message from " + name;
-      var body = message + "\n\n— " + name + "\n" + email;
-      window.location.href = "mailto:joe7359082@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    }
 
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -295,11 +296,9 @@
           contactForm.reset();
           return;
         }
-        setStatus("Opening your email app so the message can be sent directly.", "is-error");
-        openMail(name, email, message);
+        setStatus("Could not send your message right now. Please try again later or email me directly.", "is-error");
       }).catch(function () {
-        setStatus("Opening your email app so the message can be sent directly.", "is-error");
-        openMail(name, email, message);
+        setStatus("Could not send your message right now. Please try again later or email me directly.", "is-error");
       }).then(function () {
         if (submitBtn) {
           submitBtn.disabled = false;

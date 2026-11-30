@@ -3123,3 +3123,22 @@ a {
     animation: none;
   }
 }
+
+/* Portfolio refresh: calmer project cards, simpler skills, stronger Contact CTA */
+.nav-desktop a.nav-contact { color: #fff; background: rgba(0,121,203,.16); border: 1px solid rgba(0,121,203,.48); border-radius: 999px; padding: .55rem .95rem; font-weight: 700; }
+.nav-desktop a.nav-contact:hover, .nav-desktop a.nav-contact.is-active { color: #fff; background: #087fca; border-color: #087fca; }
+.skills-simple { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+.skill-group { background:var(--surface,rgba(255,255,255,.035)); border:1px solid rgba(148,163,184,.16); border-radius:14px; padding:1.15rem 1.25rem; }
+.skill-group h3 { font-size:1rem; margin:0 0 .75rem; }
+.skill-group ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem; }
+.skill-group li { border:1px solid rgba(148,163,184,.16); background:rgba(148,163,184,.06); border-radius:7px; padding:.4rem .6rem; font-size:.88rem; }
+.project-grid .e-card, .project-grid .e-border, .project-grid .e-glow { border-radius:14px; }
+.project-grid .e-glow { display:none; }
+.project-grid .project-card { box-shadow:none; border:1px solid rgba(148,163,184,.16); border-radius:14px; transition:transform .2s ease,border-color .2s ease; }
+.project-grid .project-card:hover { transform:translateY(-3px); border-color:rgba(0,121,203,.5); box-shadow:0 12px 30px rgba(0,0,0,.12); }
+.project-grid .project-shot { overflow:hidden; border-radius:10px; }
+.project-grid .project-shot img { transition:transform .25s ease; }
+.project-grid .project-card:hover .project-shot img { transform:scale(1.015); }
+#education .degree-card { transition:transform .25s ease,border-color .25s ease; }
+#education.is-active-section .degree-card { border-color:rgba(0,121,203,.5); transform:translateY(-2px); }
+@media (max-width:760px) { .skills-simple { grid-template-columns:1fr; } }
